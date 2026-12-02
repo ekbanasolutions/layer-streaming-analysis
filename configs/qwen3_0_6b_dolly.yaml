@@ -1,0 +1,40 @@
+gpu:
+  device: 1
+
+model:
+  base: Qwen/Qwen3-0.6B
+  task: sft
+
+data:
+  dataset_id: databricks/databricks-dolly-15k
+  train: ./data/dolly15k.qwen3_0_6b.jsonl
+  raw: ./data/dolly15k.qwen3_0_6b.raw.jsonl
+  format: alpaca
+  chat_template: qwen          # ChatML; Soup's qwen entry. PEFT's qwen3 map is q_proj, v_proj.
+  val_split: 0.1
+  max_length: 2048
+  preflight_prompts: ./evals/preflight/preflight_prompts.jsonl
+
+training:
+  seed: 1234
+  epochs: 3
+  lr: 2.0e-5
+  gradient_accumulation_steps: 4
+  gradient_checkpointing: true
+  quantization: 4bit
+  lora:
+    r: 64
+    alpha: 16
+
+resident:
+  batch_size: 1
+  stream_layers: false
+
+streamed:
+  batch_size: 1
+  stream_layers: true
+  stream_source: auto
+  stream_buffers: 2
+
+eval:
+  benchmarks: mmlu,gsm8k

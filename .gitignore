@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+output/
+data/*.jsonl
+mlruns/
+mlflow.db
+results/
+paper_draft/

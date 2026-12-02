@@ -1,0 +1,40 @@
+gpu:
+  device: 0
+
+model:
+  base: Qwen/Qwen3.5-4B
+  task: sft
+
+data:
+  dataset_id: databricks/databricks-dolly-15k
+  train: ./data/dolly15k.qwen4b.jsonl
+  raw: ./data/dolly15k.qwen4b.raw.jsonl
+  format: alpaca
+  chat_template: qwen
+  val_split: 0.1
+  max_length: 2048
+  preflight_prompts: ./evals/preflight/preflight_prompts.jsonl
+
+training:
+  seed: 42              # qwen35_4b_dolly is seed 1234; this filename is its own Soup run
+  epochs: 3
+  lr: 2.0e-5
+  gradient_accumulation_steps: 4
+  gradient_checkpointing: true
+  quantization: 4bit
+  lora:
+    r: 64
+    alpha: 16
+
+resident:
+  batch_size: 1
+  stream_layers: false
+
+streamed:
+  batch_size: 1
+  stream_layers: true
+  stream_source: auto
+  stream_buffers: 2
+
+eval:
+  benchmarks: mmlu,gsm8k

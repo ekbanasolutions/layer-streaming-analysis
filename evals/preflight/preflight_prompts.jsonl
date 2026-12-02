@@ -1,0 +1,5 @@
+{"instruction": "Name the capital of France.", "input": "", "output": "Paris."}
+{"instruction": "Add the numbers.", "input": "2 and 3", "output": "5"}
+{"instruction": "Give a one-word color.", "input": "", "output": "Blue."}
+{"instruction": "Is 4 even?", "input": "", "output": "Yes."}
+{"instruction": "Repeat the word.", "input": "echo", "output": "echo"}

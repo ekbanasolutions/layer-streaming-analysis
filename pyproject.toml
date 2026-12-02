@@ -1,0 +1,11 @@
+[project]
+name = "soup-streaming-eval"
+version = "0.1.0"
+description = "Resident vs streamed QLoRA on Llama-3.1-8B-Instruct and Dolly-15k"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "soup-cli[eval,train,ui]==0.75.1",
+]
+
+[tool.uv]
+package = false

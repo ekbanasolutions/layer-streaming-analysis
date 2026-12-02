@@ -1,0 +1,42 @@
+gpu:
+  device: 0
+
+model:
+  base: microsoft/Phi-3-mini-4k-instruct
+  task: sft
+
+data:
+  dataset_id: databricks/databricks-dolly-15k
+  train: ./data/dolly15k.phi3.jsonl
+  raw: ./data/dolly15k.phi3.raw.jsonl
+  format: alpaca
+  chat_template: null         # Phi-3's own template is non-ChatML (<|user|>..<|end|>); no Soup registry entry — use the shipped one
+  val_split: 0.1
+  max_length: 2048
+  preflight_prompts: ./evals/preflight/preflight_prompts.jsonl
+
+training:
+  seed: 1234
+  epochs: 3
+  lr: 2.0e-5
+  gradient_accumulation_steps: 4
+  gradient_checkpointing: true
+  quantization: 4bit
+  lora:
+    r: 64
+    alpha: 16
+    # PEFT has no phi3 mapping (its "phi" entry is Phi-2). Mini fuses QKV and gate/up.
+    target_modules: [qkv_proj, o_proj, gate_up_proj, down_proj]
+
+resident:
+  batch_size: 1
+  stream_layers: false
+
+streamed:
+  batch_size: 1
+  stream_layers: true
+  stream_source: auto
+  stream_buffers: 2
+
+eval:
+  benchmarks: mmlu,gsm8k
